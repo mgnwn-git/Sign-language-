@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Sign Language Recognition</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">✋</span>
+      <div>
+        <h1>Sign<span>Space</span></h1>
+        <p>Sign Language Recognition</p>
+      </div>
+    </div>
+
+    <span class="language-tag">International Sign</span>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="eyebrow">WELCOME TO SIGNSPACE</p>
+      <h2>Let your hands<br>tell a story.</h2>
+      <p>
+        Explore sign language through real-time
+        hand tracking and visual learning.
+      </p>
+    </section>
+
+    <section class="workspace">
+
+      <div class="section-heading">
+        <div>
+          <h3>Live Recognition</h3>
+          <p>Show your hands to the camera.</p>
+        </div>
+        <span id="cameraStatus" class="status">
+          Camera off
+        </span>
+      </div>
+
+      <div class="camera-container">
+
+        <video id="webcam" autoplay playsinline muted></video>
+
+        <canvas id="outputCanvas"></canvas>
+
+        <div id="cameraPlaceholder" class="camera-placeholder">
+          <span>✋</span>
+          <p>Camera preview will appear here</p>
+        </div>
+
+      </div>
+
+      <div class="camera-controls">
+        <button id="startCamera" class="primary-button">
+          Start Camera
+        </button>
+
+        <button id="stopCamera" class="secondary-button" disabled>
+          Stop Camera
+        </button>
+      </div>
+
+      <div class="recognition-card">
+        <p class="eyebrow">RECOGNITION RESULT</p>
+        <h2 id="recognitionResult">Waiting for hand...</h2>
+        <p id="recognitionDetail">
+          Hand recognition model is initializing.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="workspace">
+
+      <div class="section-heading">
+        <div>
+          <h3>Sentence Builder</h3>
+          <p>Build a simple introduction.</p>
+        </div>
+      </div>
+
+      <div class="phrase-output" id="phraseOutput">
+        Your sentence will appear here.
+      </div>
+
+      <div class="word-grid">
+
+        <button class="word-button" data-word="Hello">
+          Hello
+        </button>
+
+        <button class="word-button" data-word="My name">
+          My name
+        </button>
+
+        <button class="word-button" data-word="is">
+          Is
+        </button>
+
+        <button class="word-button" data-word="Maisha">
+          Maisha
+        </button>
+
+        <button class="word-button" data-word="Thank you">
+          Thank you
+        </button>
+
+        <button class="word-button" data-word="Help">
+          Help
+        </button>
+
+      </div>
+
+      <div class="builder-controls">
+        <button id="clearPhrase" class="secondary-button">
+          Clear
+        </button>
+
+        <button id="speakPhrase" class="primary-button">
+          Speak Sentence
+        </button>
+      </div>
+
+    </section>
+
+    <section class="workspace">
+
+      <div class="section-heading">
+        <div>
+          <h3>Sign Animation</h3>
+          <p>Explore visual gesture demonstrations.</p>
+        </div>
+      </div>
+
+      <div class="animation-stage" id="animationStage">
+        <div id="animatedHand" class="animated-hand">
+          ✋
+        </div>
+
+        <h3 id="animationTitle">Choose a word</h3>
+
+        <p id="animationDescription">
+          Select a word to preview its animation.
+        </p>
+      </div>
+
+      <div class="animation-controls">
+        <button class="word-button animation-button"
+          data-animation="Hello">
+          Hello
+        </button>
+
+        <button class="word-button animation-button"
+          data-animation="Thank you">
+          Thank you
+        </button>
+
+        <button class="word-button animation-button"
+          data-animation="Help">
+          Help
+        </button>
+      </div>
+
+      <p class="disclaimer">
+        Animation is currently a visual prototype,
+        not an anatomically accurate IS translation.
+      </p>
+
+    </section>
+
+    <footer>
+      <p>SignSpace · Learning through movement.</p>
+      <p>Prototype Version 1.0</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
